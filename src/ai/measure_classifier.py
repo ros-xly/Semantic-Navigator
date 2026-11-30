@@ -1,10 +1,50 @@
 def classify_measure(
+    measure_name,
     expression
 ):
+
+    measure_name = (
+        measure_name.lower()
+    )
 
     expression = (
         expression.lower()
     )
+
+    # =====================
+    # Percentages
+    # =====================
+
+    if "%" in measure_name:
+
+        return "Percentage"
+
+    if "percent" in measure_name:
+
+        return "Percentage"
+
+    if (
+        "divide("
+        in expression
+    ):
+
+        return "Percentage"
+
+    # =====================
+    # Ratios
+    # =====================
+
+    if "ratio" in measure_name:
+
+        return "Ratio"
+
+    if "/" in expression:
+
+        return "Ratio"
+
+    # =====================
+    # Counts
+    # =====================
 
     if (
         "distinctcount("
@@ -20,19 +60,9 @@ def classify_measure(
 
         return "Count"
 
-    if (
-        "sumx("
-        in expression
-    ):
-
-        return "Sum"
-
-    if (
-        "sum("
-        in expression
-    ):
-
-        return "Sum"
+    # =====================
+    # Averages
+    # =====================
 
     if (
         "averagex("
@@ -48,25 +78,54 @@ def classify_measure(
 
         return "Average"
 
+    # =====================
+    # Sums
+    # =====================
+
     if (
-        "divide("
+        "sumx("
         in expression
     ):
 
-        return "Percentage"
+        return "Sum"
 
     if (
-        "%"
+        "sum("
         in expression
     ):
 
-        return "Percentage"
+        return "Sum"
+
+    # =====================
+    # KPI Detection
+    # =====================
 
     if (
-        "/"
+        "calculate("
         in expression
     ):
 
-        return "Ratio"
+        return "KPI"
+
+    if (
+        "occupancy"
+        in measure_name
+    ):
+
+        return "KPI"
+
+    if (
+        "rate"
+        in measure_name
+    ):
+
+        return "KPI"
+
+    if (
+        "performance"
+        in measure_name
+    ):
+
+        return "KPI"
 
     return "KPI"

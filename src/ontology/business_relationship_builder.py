@@ -17,6 +17,8 @@ def build_relationships(
 
     output = []
 
+    entity_cache = {}
+
     for source, target in relationships:
 
         source_table = (
@@ -35,16 +37,48 @@ def build_relationships(
             target.split(".")[1]
         )
 
-        source_entity = (
-            discover_entity(
+        if (
+            "LocalDateTable"
+            in source_table
+            or
+            "LocalDateTable"
+            in target_table
+        ):
+
+            continue
+
+        if (
+            source_table
+            not in entity_cache
+        ):
+
+            entity_cache[
+                source_table
+            ] = discover_entity(
                 source_table
             )
+
+        if (
+            target_table
+            not in entity_cache
+        ):
+
+            entity_cache[
+                target_table
+            ] = discover_entity(
+                target_table
+            )
+
+        source_entity = (
+            entity_cache[
+                source_table
+            ]
         )
 
         target_entity = (
-            discover_entity(
+            entity_cache[
                 target_table
-            )
+            ]
         )
 
         relationship = (
@@ -52,6 +86,14 @@ def build_relationships(
                 source_entity,
                 target_entity
             )
+        )
+
+        description = (
+            f"Links {source_entity} records "
+            f"to related {target_entity} records "
+            f"using business identifiers "
+            f"to support reporting, "
+            f"analysis and process navigation."
         )
 
         output.append(
@@ -80,11 +122,7 @@ def build_relationships(
                 target_column,
 
                 description=
-                (
-                    f"{source_entity} "
-                    f"{relationship} "
-                    f"{target_entity}"
-                )
+                description
 
             )
 

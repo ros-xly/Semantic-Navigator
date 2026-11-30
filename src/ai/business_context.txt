@@ -4,7 +4,7 @@ MMCG
 Industry:
 Healthcare and Care Homes
 
-Core Business Areas:
+Business Areas:
 
 Procurement
 Finance
@@ -13,10 +13,10 @@ Resident Care
 Workforce
 Governance
 
-Business Terms:
+Business Terms
 
 Resident:
-An individual receiving care services within an MMCG home.
+An individual receiving care services within an MMCG care home.
 
 Care Home:
 An MMCG operated care facility.
@@ -25,7 +25,7 @@ Supplier:
 A third-party organisation providing goods or services.
 
 Purchase Order:
-An authorised request issued to a supplier.
+An authorised request issued to a supplier for goods or services.
 
 Invoice:
 A supplier billing document submitted for payment.
@@ -33,11 +33,47 @@ A supplier billing document submitted for payment.
 Cost Centre:
 A business area responsible for expenditure.
 
+Goods Receipt:
+Confirmation that ordered goods or services have been received.
+
+Purchase To Pay:
+The end-to-end procurement process from requisition through payment.
+
 Deviation:
 A variance between expected and actual procurement activity.
 
-Goods Receipt:
-Confirmation that ordered goods have been received.
+Budget:
+Approved planned expenditure for a business area.
 
-Purchase To Pay:
-The end-to-end procurement lifecycle from requisition through payment.
+Location:
+
+A location may represent a care home,
+floor,
+wing,
+room,
+department,
+service area
+or operational location.
+
+Do not assume Location always means Care Home.
+
+Mapping:
+
+Fields containing Mapping,
+Map,
+Crosswalk,
+Lookup
+or Reference
+typically associate records
+between source systems,
+business entities,
+semantic models
+or reporting structures.
+
+Where a mapping table exists within
+the semantic model it is likely a
+business-created relationship layer.
+
+Where mapping fields originate from
+a source system they represent
+system-defined reference mappings.

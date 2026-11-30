@@ -4,10 +4,18 @@ from ai.azure_client import (
     client
 )
 
+from ai.azure_dictionary_ai import (
+    load_business_context
+)
+
 
 def discover_entity(
     table_name
 ):
+
+    business_context = (
+        load_business_context()
+    )
 
     response = (
         client.chat.completions.create(
@@ -22,8 +30,14 @@ def discover_entity(
                     "role": "system",
 
                     "content":
-                    """
-Convert table names
+                    f"""
+You are building an MMCG ontology.
+
+Business Context:
+
+{business_context}
+
+Convert technical table names
 into business entities.
 
 Examples:
@@ -54,7 +68,9 @@ Return only entity name.
     )
 
     return (
+
         response.choices[0]
         .message.content
         .strip()
+
     )

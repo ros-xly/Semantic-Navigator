@@ -20,7 +20,9 @@ def create_data_dictionary(
 
     dictionary_sheet = workbook.active
 
-    dictionary_sheet.title = "Data Dictionary"
+    dictionary_sheet.title = (
+        "Data Dictionary"
+    )
 
     dictionary_sheet.append(
         [
@@ -38,13 +40,19 @@ def create_data_dictionary(
 
             synonyms = ""
 
-            if hasattr(
-                column,
-                "synonyms"
-            ) and column.synonyms:
+            if (
+                hasattr(
+                    column,
+                    "synonyms"
+                )
+                and
+                column.synonyms
+            ):
 
-                synonyms = ", ".join(
-                    column.synonyms
+                synonyms = (
+                    ", ".join(
+                        column.synonyms
+                    )
                 )
 
             dictionary_sheet.append(
@@ -65,8 +73,10 @@ def create_data_dictionary(
     # MEASURES
     # =====================================
 
-    measure_sheet = workbook.create_sheet(
-        "Measures"
+    measure_sheet = (
+        workbook.create_sheet(
+            "Measures"
+        )
     )
 
     measure_sheet.append(
@@ -106,6 +116,7 @@ def create_data_dictionary(
 
             measure_type = (
                 classify_measure(
+                    measure.name,
                     measure.expression
                 )
             )
@@ -138,11 +149,13 @@ def create_data_dictionary(
 
     if relationships:
 
-        sheet = workbook.create_sheet(
-            "Entity Relationships"
+        relationship_sheet = (
+            workbook.create_sheet(
+                "Entity Relationships"
+            )
         )
 
-        sheet.append(
+        relationship_sheet.append(
             [
                 "Source Entity",
                 "Source Table",
@@ -156,7 +169,7 @@ def create_data_dictionary(
 
         for relationship in relationships:
 
-            sheet.append(
+            relationship_sheet.append(
                 [
                     relationship.source_entity,
                     relationship.source_table,
@@ -174,28 +187,32 @@ def create_data_dictionary(
 
     if relationships:
 
-        sheet = workbook.create_sheet(
-            "Relationship Metadata"
+        metadata_sheet = (
+            workbook.create_sheet(
+                "Relationship Metadata"
+            )
         )
 
-        sheet.append(
+        metadata_sheet.append(
             [
                 "Source Table",
                 "Source Column",
                 "Target Table",
                 "Target Column",
+                "Relationship",
                 "Description"
             ]
         )
 
         for relationship in relationships:
 
-            sheet.append(
+            metadata_sheet.append(
                 [
                     relationship.source_table,
                     relationship.source_column,
                     relationship.target_table,
                     relationship.target_column,
+                    relationship.relationship,
                     relationship.description
                 ]
             )
@@ -206,11 +223,13 @@ def create_data_dictionary(
 
     if governance_summary:
 
-        sheet = workbook.create_sheet(
-            "Governance"
+        governance_sheet = (
+            workbook.create_sheet(
+                "Governance"
+            )
         )
 
-        sheet.append(
+        governance_sheet.append(
             [
                 "Metric",
                 "Score"
@@ -219,7 +238,7 @@ def create_data_dictionary(
 
         for metric, score in governance_summary:
 
-            sheet.append(
+            governance_sheet.append(
                 [
                     metric,
                     score
@@ -227,7 +246,7 @@ def create_data_dictionary(
             )
 
     # =====================================
-    # FORMAT
+    # AUTO SIZE
     # =====================================
 
     for sheet in workbook.worksheets:
@@ -263,15 +282,21 @@ def create_data_dictionary(
             sheet.column_dimensions[
                 column_letter
             ].width = (
-                max_length + 4
+                min(
+                    max_length + 4,
+                    80
+                )
             )
 
     # =====================================
     # SAVE
     # =====================================
 
-    timestamp = datetime.now().strftime(
-        "%Y-%m-%d_%H-%M-%S"
+    timestamp = (
+        datetime.now()
+        .strftime(
+            "%Y-%m-%d_%H-%M-%S"
+        )
     )
 
     output_file = Path(

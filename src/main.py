@@ -33,7 +33,7 @@ from input.error_handler import (
 )
 
 # =====================================
-# AI ENRICHMENT
+# AI
 # =====================================
 
 from ai.enrichment import (
@@ -53,7 +53,7 @@ from lineage.lineage_builder import (
 )
 
 # =====================================
-# ENTITY RELATIONSHIPS
+# RELATIONSHIPS
 # =====================================
 
 from ontology.relationship_parser import (
@@ -97,7 +97,7 @@ from reporting.process_report import (
 )
 
 # =====================================
-# EXCEL
+# EXPORT
 # =====================================
 
 from excel.exporter import (
@@ -116,17 +116,9 @@ try:
         model_path
     )
 
-    # ---------------------
-    # Parse Model
-    # ---------------------
-
     tables = parse_model_folder(
         str(model_path)
     )
-
-    # ---------------------
-    # Enrichment
-    # ---------------------
 
     tables = enrich_columns(
         tables
@@ -136,17 +128,9 @@ try:
         tables
     )
 
-    # ---------------------
-    # Measure Dependencies
-    # ---------------------
-
     lineage = build_lineage(
         tables
     )
-
-    # ---------------------
-    # Relationships
-    # ---------------------
 
     raw_relationships = (
         parse_relationships(
@@ -159,10 +143,6 @@ try:
             raw_relationships
         )
     )
-
-    # ---------------------
-    # Governance
-    # ---------------------
 
     field_score = (
         score_field_coverage(
@@ -195,10 +175,6 @@ try:
         )
     )
 
-    # ---------------------
-    # Reporting
-    # ---------------------
-
     print_processing_report(
         model_name,
         tables
@@ -210,10 +186,6 @@ try:
         ontology_score,
         health_score
     )
-
-    # ---------------------
-    # Export
-    # ---------------------
 
     create_data_dictionary(
         tables=tables,

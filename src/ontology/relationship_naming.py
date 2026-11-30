@@ -4,11 +4,19 @@ from ai.azure_client import (
     client
 )
 
+from ai.azure_dictionary_ai import (
+    load_business_context
+)
+
 
 def discover_relationship(
     source_entity,
     target_entity
 ):
+
+    business_context = (
+        load_business_context()
+    )
 
     response = (
         client.chat.completions.create(
@@ -23,7 +31,14 @@ def discover_relationship(
                     "role": "system",
 
                     "content":
-                    """
+                    f"""
+You are building
+an MMCG ontology.
+
+Business Context:
+
+{business_context}
+
 Provide a business relationship.
 
 Examples:
@@ -36,11 +51,11 @@ Generates
 
 Is Matched To
 
-Charged To
-
 Belongs To
 
-Return only the phrase.
+Fulfilled By
+
+Return only relationship.
 """
                 },
 
@@ -49,11 +64,11 @@ Return only the phrase.
 
                     "content":
                     f"""
-Source Entity:
+Source:
 
 {source_entity}
 
-Target Entity:
+Target:
 
 {target_entity}
 """
