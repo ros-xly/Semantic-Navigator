@@ -2,75 +2,45 @@ def expand_measure_dependencies(
     lineage
 ):
 
-    lookup = {}
+    expanded = {}
 
     for item in lineage:
 
-        lookup[
-            item["measure"]
-        ] = item["dependencies"]
+        measure = item[
+            "measure"
+        ]
 
-    expanded = {}
-
-    def resolve_dependencies(
-        dependency,
-        lookup,
-        visited=None
-    ):
-
-        if visited is None:
-
-            visited = set()
-
-        if dependency in visited:
-
-            return []
-
-        visited.add(
-            dependency
-        )
-
-        if dependency not in lookup:
-
-            return [
-                dependency
-            ]
-
-        fields = []
-
-        for child in lookup[
-            dependency
-        ]:
-
-            fields.extend(
-
-                resolve_dependencies(
-                    child,
-                    lookup,
-                    visited
-                )
-
-            )
-
-        return fields
-
-    for measure, dependencies in (
-
-        lookup.items()
-
-    ):
+        dependencies = item[
+            "dependencies"
+        ]
 
         fields = []
 
         for dependency in dependencies:
 
-            fields.extend(
+            dependency = (
+                dependency.strip()
+            )
 
-                resolve_dependencies(
-                    dependency,
-                    lookup
-                )
+            # =====================================
+            # ONLY KEEP PHYSICAL FIELDS
+            # =====================================
 
+            if (
+                "." not in dependency
+            ):
+
+                continue
+
+            if (
+                "(" in dependency
+                or ")" in dependency
+            ):
+
+                continue
+
+            fields.append(
+                dependency
             )
 
         expanded[
