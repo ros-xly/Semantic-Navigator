@@ -30,6 +30,102 @@ def generate_definition(
         load_business_context()
     )
 
+    field_lower = (
+        field_name.lower()
+    )
+
+    # =====================================
+    # HARD-CODED BUSINESS RULES
+    # =====================================
+
+    if (
+        "master_home_mapping"
+        in field_lower
+    ):
+
+        return (
+            "Used to associate source system locations "
+            "with MMCG homes, reporting structures "
+            "and organisational hierarchies."
+        )
+
+    if (
+        "mapping"
+        in field_lower
+        or "crosswalk"
+        in field_lower
+        or "lookup"
+        in field_lower
+        or "reference"
+        in field_lower
+    ):
+
+        return (
+            "Used to associate records between "
+            "business entities, source systems, "
+            "reporting structures or semantic models."
+        )
+
+    if (
+        "location"
+        in field_lower
+    ):
+
+        return (
+            "Identifies an operational location such "
+            "as a care home, floor, wing, room, "
+            "department or service area."
+        )
+
+    if (
+        "costcentre"
+        in field_lower
+        or "cost_centre"
+        in field_lower
+    ):
+
+        return (
+            "Business area responsible for "
+            "managing expenditure and reporting."
+        )
+
+    if (
+        "invoice"
+        in field_lower
+    ):
+
+        return (
+            "Information relating to supplier "
+            "invoice processing and payment."
+        )
+
+    if (
+        "supplier"
+        in field_lower
+    ):
+
+        return (
+            "Information relating to external "
+            "organisations supplying goods or "
+            "services to MMCG."
+        )
+
+    if (
+        "purchase_order"
+        in field_lower
+        or "purchaseorder"
+        in field_lower
+    ):
+
+        return (
+            "Information relating to authorised "
+            "procurement requests issued to suppliers."
+        )
+
+    # =====================================
+    # AZURE GENERATED DEFINITIONS
+    # =====================================
+
     response = (
         client.chat.completions.create(
 
@@ -53,19 +149,34 @@ Business Context:
 Rules:
 
 - Use MMCG terminology
-- Keep language business-friendly
 - Be specific
+- Avoid generic wording
 - Do not repeat the field name
 - Do not start with:
-    This field
-    The field
+  "This field"
+  "The field"
 - Do not mention:
-    table
-    column
-    dataset
-    semantic model
+  table
+  column
+  dataset
+  semantic model
 - Maximum 30 words
-- Use consistent terminology across all definitions
+- Use terminology consistently
+- Prefer business definitions over technical definitions
+
+Examples:
+
+Invoice:
+Supplier billing information submitted for payment.
+
+Purchase Order:
+Authorised procurement request issued to a supplier.
+
+Cost Centre:
+Business area responsible for expenditure.
+
+Location:
+Operational location such as home, floor, wing or department.
 """
                 },
 
@@ -82,9 +193,11 @@ Rules:
     )
 
     return (
+
         response.choices[0]
         .message.content
         .strip()
+
     )
 
 
@@ -114,9 +227,19 @@ Business Context:
 
 {business_context}
 
-Return exactly three business synonyms.
+Generate exactly three business-friendly
+synonyms.
 
-Only comma separated values.
+Rules:
+
+- Return only comma separated values
+- No numbering
+- No explanation
+- Use MMCG terminology where suitable
+
+Example:
+
+Supplier,Vendor,Provider
 """
                 },
 
@@ -132,10 +255,15 @@ Only comma separated values.
         )
     )
 
-    return (
+    return [
 
-        response.choices[0]
-        .message.content
-        .split(",")
+        synonym.strip()
 
-    )
+        for synonym in (
+            response
+            .choices[0]
+            .message.content
+            .split(",")
+        )
+
+    ]

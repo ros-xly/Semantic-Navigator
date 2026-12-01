@@ -12,30 +12,75 @@ def expand_measure_dependencies(
 
     expanded = {}
 
-    for measure, dependencies in lookup.items():
+    def resolve_dependencies(
+        dependency,
+        lookup,
+        visited=None
+    ):
+
+        if visited is None:
+
+            visited = set()
+
+        if dependency in visited:
+
+            return []
+
+        visited.add(
+            dependency
+        )
+
+        if dependency not in lookup:
+
+            return [
+                dependency
+            ]
+
+        fields = []
+
+        for child in lookup[
+            dependency
+        ]:
+
+            fields.extend(
+
+                resolve_dependencies(
+                    child,
+                    lookup,
+                    visited
+                )
+
+            )
+
+        return fields
+
+    for measure, dependencies in (
+
+        lookup.items()
+
+    ):
 
         fields = []
 
         for dependency in dependencies:
 
-            if dependency in lookup:
+            fields.extend(
 
-                child_fields = ", ".join(
-                    lookup[dependency]
+                resolve_dependencies(
+                    dependency,
+                    lookup
                 )
 
-                fields.append(
-                    f"{dependency} ({child_fields})"
-                )
-
-            else:
-
-                fields.append(
-                    dependency
-                )
+            )
 
         expanded[
             measure
-        ] = fields
+        ] = sorted(
+            list(
+                set(
+                    fields
+                )
+            )
+        )
 
     return expanded
