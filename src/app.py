@@ -1,3 +1,5 @@
+"""Streamlit entry point for the Semantic Navigator web application."""
+
 import streamlit as st
 
 from ui.file_loader import (
@@ -179,12 +181,12 @@ if uploaded_files:
         # --------------------
 
         create_data_dictionary(
-            tables,
-            model_name,
-            lineage,
-            impact,
-            ontology,
-            governance_summary
+            tables=tables,
+            model_name=model_name,
+            lineage=lineage,
+            impact=impact,
+            ontology=ontology,
+            governance_summary=governance_summary
         )
 
     st.success(

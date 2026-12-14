@@ -1,3 +1,5 @@
+"""Shared Azure OpenAI chat-completions client for metadata enrichment."""
+
 import os
 
 from pathlib import Path
@@ -7,9 +9,7 @@ from dotenv import load_dotenv
 from openai import AzureOpenAI
 
 
-env_path = Path(
-    r"C:\Users\ros.crossley\OneDrive - MMCG\Documents\Github Projects\Semantic-Navigator\.env"
-)
+env_path = Path(__file__).resolve().parents[2] / ".env"
 
 load_dotenv(
     dotenv_path=env_path

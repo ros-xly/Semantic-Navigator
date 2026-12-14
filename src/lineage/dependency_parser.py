@@ -1,3 +1,5 @@
+"""Extract textual Table[Field] dependencies from DAX expressions."""
+
 import re
 
 

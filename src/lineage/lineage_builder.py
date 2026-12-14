@@ -1,3 +1,5 @@
+"""Build measure lineage records from parsed measure expressions."""
+
 from lineage.dependency_parser import (
     extract_dependencies
 )

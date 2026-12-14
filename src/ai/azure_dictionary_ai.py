@@ -1,3 +1,5 @@
+"""Generate business definitions and synonyms for TMDL column names."""
+
 import os
 
 from pathlib import Path
@@ -9,9 +11,7 @@ from ai.azure_client import (
 
 def load_business_context():
 
-    context_file = Path(
-        r"C:\Users\ros.crossley\OneDrive - MMCG\Documents\Github Projects\Semantic-Navigator\src\ai\business_context.txt"
-    )
+    context_file = Path(__file__).with_name("business_context.txt")
 
     if not context_file.exists():
 

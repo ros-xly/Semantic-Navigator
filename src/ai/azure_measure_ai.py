@@ -1,3 +1,5 @@
+"""Generate business descriptions and friendly names for DAX measures."""
+
 import os
 
 from ai.azure_client import (

@@ -1,3 +1,5 @@
+"""Discover business-process groups from semantic-model table names."""
+
 import json
 import os
 

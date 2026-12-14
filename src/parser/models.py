@@ -1,3 +1,5 @@
+"""In-memory data models used for parsed Power BI semantic-model metadata."""
+
 from dataclasses import dataclass
 from typing import List
 

@@ -1,3 +1,5 @@
+"""Small manual smoke test for the configured Azure OpenAI deployment."""
+
 import os
 
 from pathlib import Path
@@ -7,9 +9,7 @@ from dotenv import load_dotenv
 from openai import AzureOpenAI
 
 
-env_path = Path(
-    r"C:\Users\ros.crossley\OneDrive - MMCG\Documents\Github Projects\Semantic-Navigator\.env"
-)
+env_path = Path(__file__).resolve().parents[2] / ".env"
 
 load_dotenv(
     dotenv_path=env_path

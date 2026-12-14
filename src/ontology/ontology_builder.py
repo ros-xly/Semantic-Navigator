@@ -1,3 +1,5 @@
+"""Build the in-memory business ontology used by governance and reporting."""
+
 from ontology.process_mapper import (
     discover_processes
 )

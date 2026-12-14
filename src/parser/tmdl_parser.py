@@ -1,4 +1,6 @@
-from src.parser.models import (
+"""Parse individual Power BI TMDL table files."""
+
+from parser.models import (
     Column,
     Measure,
     Table

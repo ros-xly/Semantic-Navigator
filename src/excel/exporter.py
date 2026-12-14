@@ -1,3 +1,5 @@
+"""Create timestamped Excel documentation workbooks."""
+
 from pathlib import Path
 
 from datetime import datetime
@@ -9,7 +11,10 @@ def create_data_dictionary(
     tables,
     model_name,
     relationships=None,
-    governance_summary=None
+    governance_summary=None,
+    lineage=None,
+    impact=None,
+    ontology=None
 ):
 
     workbook = Workbook()
@@ -140,6 +145,80 @@ def create_data_dictionary(
                     ),
                     measure_type,
                     fields
+                ]
+            )
+
+    # =====================================
+    # LINEAGE
+    # =====================================
+
+    if lineage:
+
+        lineage_sheet = workbook.create_sheet("Lineage")
+
+        lineage_sheet.append(
+            [
+                "Measure",
+                "Dependency"
+            ]
+        )
+
+        for item in lineage:
+
+            for dependency in item["dependencies"]:
+
+                lineage_sheet.append(
+                    [
+                        item["measure"],
+                        dependency
+                    ]
+                )
+
+    # =====================================
+    # IMPACT ANALYSIS
+    # =====================================
+
+    if impact:
+
+        impact_sheet = workbook.create_sheet("Impact Analysis")
+
+        impact_sheet.append(
+            [
+                "Physical Field",
+                "Affected Measures"
+            ]
+        )
+
+        for field, measures in impact.items():
+
+            impact_sheet.append(
+                [
+                    field,
+                    ", ".join(sorted(set(measures)))
+                ]
+            )
+
+    # =====================================
+    # BUSINESS ONTOLOGY
+    # =====================================
+
+    if ontology:
+
+        ontology_sheet = workbook.create_sheet("Business Ontology")
+
+        ontology_sheet.append(
+            [
+                "Business Process",
+                "Tables"
+            ]
+        )
+
+        for process, process_tables in ontology.items():
+
+            ontology_sheet.append(
+                [
+                    process,
+                    ", ".join(sorted(process_tables))
                 ]
             )
 
@@ -299,8 +378,12 @@ def create_data_dictionary(
         )
     )
 
-    output_file = Path(
-        rf"C:\Users\ros.crossley\OneDrive - MMCG\Documents\Github Projects\Semantic-Navigator\outputs\{model_name}_Documentation_{timestamp}.xlsx"
+    project_root = Path(__file__).resolve().parents[2]
+    output_folder = project_root / "outputs"
+    output_folder.mkdir(parents=True, exist_ok=True)
+    output_file = (
+        output_folder
+        / f"{model_name}_Documentation_{timestamp}.xlsx"
     )
 
     workbook.save(

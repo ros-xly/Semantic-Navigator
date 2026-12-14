@@ -1,8 +1,4 @@
-import sys
-
-sys.path.append(
-    r"C:\Users\ros.crossley\OneDrive - MMCG\Documents\Github Projects\Semantic-Navigator\src"
-)
+"""Command-line entry point for processing a local TMDL model folder."""
 
 # =====================================
 # PARSER
