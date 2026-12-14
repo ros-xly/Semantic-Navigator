@@ -1,6 +1,7 @@
 def score_field_coverage(
     tables
 ):
+    """Return the percentage of columns with a non-empty definition, rounded to 2 decimals."""
 
     total_fields = 0
     documented_fields = 0

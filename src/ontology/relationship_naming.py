@@ -13,6 +13,7 @@ def discover_relationship(
     source_entity,
     target_entity
 ):
+    """Ask Azure for a business relationship label between two entity names."""
 
     business_context = (
         load_business_context()

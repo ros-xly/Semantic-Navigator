@@ -12,6 +12,7 @@ from ai.azure_dictionary_ai import (
 def discover_entity(
     table_name
 ):
+    """Ask Azure to translate one technical table name into a business entity label."""
 
     business_context = (
         load_business_context()

@@ -1,4 +1,5 @@
 def classify_domain(name):
+    """Assign a simple domain label using keyword matches in a name."""
 
     name = name.lower()
 

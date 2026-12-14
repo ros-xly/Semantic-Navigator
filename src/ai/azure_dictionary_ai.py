@@ -10,6 +10,7 @@ from ai.azure_client import (
 
 
 def load_business_context():
+    """Read the glossary context file next to this module, or return an empty string."""
 
     context_file = Path(__file__).with_name("business_context.txt")
 
@@ -25,6 +26,7 @@ def load_business_context():
 def generate_definition(
     field_name
 ):
+    """Return a rule-based or Azure-generated business definition for a field name."""
 
     business_context = (
         load_business_context()
@@ -204,6 +206,7 @@ Operational location such as home, floor, wing or department.
 def generate_synonyms(
     field_name
 ):
+    """Ask Azure for three comma-separated business synonyms and return split values."""
 
     business_context = (
         load_business_context()

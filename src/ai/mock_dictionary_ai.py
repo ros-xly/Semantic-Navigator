@@ -1,4 +1,5 @@
 def generate_definition(column_name):
+    """Return a fixture definition for a known column, or a generic placeholder."""
 
     definitions = {
 
@@ -21,6 +22,7 @@ def generate_definition(column_name):
     )
 
 def generate_synonyms(column_name):
+    """Return fixture synonyms for a known column, or an empty list."""
 
     synonyms = {
 
@@ -38,6 +40,7 @@ def generate_synonyms(column_name):
     )
 
 def generate_domain(column_name):
+    """Return a fixture business domain for a known column."""
 
     domains = {
 

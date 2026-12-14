@@ -14,6 +14,7 @@ from ontology.relationship_naming import (
 def build_relationships(
     relationships
 ):
+    """Enrich table-column endpoint pairs with cached entity names and relationship labels."""
 
     output = []
 

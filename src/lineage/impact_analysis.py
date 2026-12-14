@@ -1,4 +1,5 @@
 def build_impact_analysis(lineage):
+    """Map each dependency to the measures that reference it."""
 
     impact = {}
 

@@ -3,6 +3,7 @@ def calculate_health_score(
     measure_score,
     ontology_score
 ):
+    """Return the arithmetic mean of field, measure, and ontology inputs, rounded to 2 decimals."""
 
     return round(
         (

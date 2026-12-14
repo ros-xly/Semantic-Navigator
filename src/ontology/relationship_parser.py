@@ -4,6 +4,7 @@ from pathlib import Path
 def parse_relationships(
     model_path
 ):
+    """Read fromColumn/toColumn endpoint pairs from sibling relationships.tmdl, if present."""
 
     relationships = []
 

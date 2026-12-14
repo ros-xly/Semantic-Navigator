@@ -8,6 +8,7 @@ from ontology.business_architecture import (
 def parse_process_response(
     response
 ):
+    """Parse a JSON list of domain/capability/process/table records into mappings."""
 
     processes = []
 

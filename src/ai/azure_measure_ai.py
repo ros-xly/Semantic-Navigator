@@ -10,6 +10,7 @@ from ai.azure_client import (
 def generate_measure_definition(
     measure_name
 ):
+    """Request a brief business definition using the measure name as input."""
 
     response = (
         client.chat.completions.create(
@@ -58,6 +59,7 @@ Maximum 25 words.
 def generate_measure_purpose(
     measure_name
 ):
+    """Request a one-sentence business purpose using the measure name as input."""
 
     response = (
         client.chat.completions.create(
@@ -97,6 +99,7 @@ One sentence only.
 def generate_friendly_name(
     measure_name
 ):
+    """Request a user-friendly label for a measure name."""
 
     response = (
         client.chat.completions.create(

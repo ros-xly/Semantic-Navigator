@@ -6,6 +6,7 @@ from lineage.dependency_parser import (
 
 
 def build_lineage(tables):
+    """Return one measure/dependency record for each parsed measure."""
 
     lineage = []
 

@@ -4,6 +4,7 @@ def build_governance_summary(
     ontology_score,
     health_score
 ):
+    """Format the supplied governance scores as ordered metric/value pairs."""
 
     return [
 

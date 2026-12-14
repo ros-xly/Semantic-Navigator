@@ -1,6 +1,7 @@
 def score_ontology_coverage(
     ontology
 ):
+    """Count all table assignments across ontology groups (not a percentage)."""
 
     if not ontology:
 

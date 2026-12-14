@@ -3,6 +3,7 @@ from dataclasses import dataclass
 
 @dataclass
 class BusinessRelationship:
+    """Business-labeled relationship metadata between source and target entities."""
 
     source_entity: str
 

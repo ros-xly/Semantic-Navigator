@@ -6,6 +6,7 @@ from ontology.relationship_discovery import (
 def build_business_ontology(
     relationships
 ):
+    """Classify each source/target pair and return relationship triples."""
 
     ontology = []
 

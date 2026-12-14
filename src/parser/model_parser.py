@@ -4,6 +4,7 @@ from parser.tmdl_parser import parse_tmdl_file
 
 
 def parse_model_folder(folder_path: str):
+    """Parse every top-level .tmdl file in a folder into a list of tables."""
 
     tables = []
 

@@ -10,6 +10,7 @@ from parser.models import (
 def parse_tmdl_file(
     file_path: str
 ) -> Table:
+    """Parse recognized table, column, type, and measure declarations from one TMDL file."""
 
     with open(
         file_path,

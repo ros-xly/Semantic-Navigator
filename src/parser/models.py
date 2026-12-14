@@ -6,6 +6,7 @@ from typing import List
 
 @dataclass
 class Column:
+    """Parsed column metadata and optional business glossary enrichment."""
 
     name: str
 
@@ -22,6 +23,7 @@ class Column:
 
 @dataclass
 class Measure:
+    """Parsed measure expression and optional business-facing descriptions."""
 
     name: str
 
@@ -36,6 +38,8 @@ class Measure:
 
 @dataclass
 class Table:
+    """A semantic-model table with its columns and measures."""
+
     name: str
     columns: List[Column]
     measures: List[Measure]

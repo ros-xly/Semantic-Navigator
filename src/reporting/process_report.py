@@ -2,6 +2,7 @@ def print_processing_report(
     model_name,
     tables
 ):
+    """Print the model name and parsed table, column, and measure counts."""
 
     table_count = len(
         tables

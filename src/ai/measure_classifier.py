@@ -2,6 +2,7 @@ def classify_measure(
     measure_name,
     expression
 ):
+    """Infer a coarse measure type from its name and DAX text using keyword rules."""
 
     measure_name = (
         measure_name.lower()

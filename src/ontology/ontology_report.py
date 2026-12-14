@@ -1,6 +1,7 @@
 def print_ontology_summary(
     ontology
 ):
+    """Print each process and its assigned tables."""
 
     print(
         "\nBUSINESS ONTOLOGY\n"

@@ -8,6 +8,7 @@ from ai.azure_client import (
 def discover_domain(
     entities
 ):
+    """Ask Azure to name the business domain represented by the supplied entities."""
 
     response = (
         client.chat.completions.create(

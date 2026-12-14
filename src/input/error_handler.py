@@ -4,6 +4,7 @@ import traceback
 def handle_error(
     error
 ):
+    """Print a processing error and its traceback to standard output."""
 
     print(
         "\nPROCESSING FAILED\n"

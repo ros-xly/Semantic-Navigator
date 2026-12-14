@@ -1,6 +1,7 @@
 def build_entity_catalogue(
     tables
 ):
+    """Return the names of all supplied semantic-model tables."""
 
     entities = []
 

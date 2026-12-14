@@ -1,6 +1,7 @@
 def expand_measure_dependencies(
     lineage
 ):
+    """Keep distinct physical-looking field references for each measure."""
 
     expanded = {}
 

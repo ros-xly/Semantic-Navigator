@@ -16,6 +16,11 @@ def create_data_dictionary(
     impact=None,
     ontology=None
 ):
+    """Write model metadata and supplied analyses to a timestamped Excel workbook.
+
+    If lineage is omitted, it is computed from the tables. The output folder is
+    created when needed; the saved workbook path is printed to the console.
+    """
 
     workbook = Workbook()
 
@@ -105,9 +110,8 @@ def create_data_dictionary(
         classify_measure
     )
 
-    lineage = build_lineage(
-        tables
-    )
+    if lineage is None:
+        lineage = build_lineage(tables)
 
     expanded_dependencies = (
         expand_measure_dependencies(

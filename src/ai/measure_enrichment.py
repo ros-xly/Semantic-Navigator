@@ -12,6 +12,7 @@ from ai.azure_measure_ai import (
 def enrich_measures(
     tables
 ):
+    """Add generated definitions, purposes, and friendly names to measures in-place."""
 
     for table in tables:
 

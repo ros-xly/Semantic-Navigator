@@ -4,6 +4,7 @@ from pathlib import Path
 def save_uploaded_files(
     uploaded_files
 ):
+    """Write Streamlit upload objects to the shared temp_upload folder."""
 
     upload_folder = Path(
         "temp_upload"

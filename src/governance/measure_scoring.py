@@ -1,6 +1,7 @@
 def score_measure_coverage(
     tables
 ):
+    """Return the percentage of measures with a non-empty definition, rounded to 2 decimals."""
 
     total_measures = 0
     documented_measures = 0

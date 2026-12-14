@@ -1,6 +1,7 @@
 def build_concept_tree(
     expanded_dependencies
 ):
+    """Flatten measure-to-field dependencies into measure/field pairs."""
 
     concepts = []
 

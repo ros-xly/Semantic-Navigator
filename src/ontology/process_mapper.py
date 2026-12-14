@@ -11,6 +11,7 @@ from ai.azure_client import (
 def discover_processes(
     tables
 ):
+    """Ask Azure to group non-date table names into business processes as JSON."""
 
     table_names = sorted(
 

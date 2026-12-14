@@ -9,6 +9,7 @@ from ai.azure_client import (
 def discover_process_groups(
     tables
 ):
+    """Ask Azure to group table names by process and parse the returned JSON."""
 
     table_names = [
 

@@ -8,6 +8,7 @@ from ontology.process_relationships import (
 def build_process_flow(
     ontology
 ):
+    """Request process links from Azure and parse the response as JSON."""
 
     response = (
         discover_process_flow(

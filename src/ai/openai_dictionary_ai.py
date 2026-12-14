@@ -16,6 +16,7 @@ client = OpenAI(
 
 
 def test_connection():
+    """Send a fixed prompt to the separately configured OpenAI API and return its text."""
 
     response = client.responses.create(
         model="gpt-5",

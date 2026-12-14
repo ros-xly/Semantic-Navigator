@@ -4,6 +4,7 @@ def print_governance_report(
     ontology_score,
     health_score
 ):
+    """Print the four governance values with labels to standard output."""
 
     print("\nGOVERNANCE REPORT\n")
 

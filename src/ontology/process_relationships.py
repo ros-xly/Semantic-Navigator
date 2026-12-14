@@ -8,6 +8,7 @@ from ai.azure_client import (
 def discover_process_flow(
     processes
 ):
+    """Ask Azure for process links formatted as a JSON list."""
 
     response = (
         client.chat.completions.create(

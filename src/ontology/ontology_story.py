@@ -8,6 +8,7 @@ from ai.azure_client import (
 def generate_ontology_story(
     ontology
 ):
+    """Ask Azure to describe the business-process architecture in an ontology."""
 
     response = (
         client.chat.completions.create(

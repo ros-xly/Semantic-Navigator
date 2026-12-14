@@ -2,6 +2,7 @@ from pathlib import Path
 
 
 def get_latest_excel():
+    """Return the most recently modified workbook in the outputs folder."""
 
     output_folder = Path(
         "outputs"
@@ -13,16 +14,15 @@ def get_latest_excel():
         )
     )
 
-    if not*files:
+    if not files:
 
         raise Exception(
- *          "No Excel files found."
-*       )
+            "No Excel files found."
+        )
 
     files.sort(
-        *ey=lambda x: x.stat()
-        .st_*time,
+        key=lambda x: x.stat().st_mtime,
         reverse=True
     )
 
-*   return files[0]
+    return files[0]

@@ -6,6 +6,7 @@ import re
 def extract_dependencies(
     expression
 ):
+    """Find unique textual Table[Field] references and return sorted Table.Field names."""
 
     if not expression:
 

@@ -9,6 +9,7 @@ def classify_relationship(
     source,
     target
 ):
+    """Ask Azure for a short business label for a source/target pair."""
 
     response = (
         client.chat.completions.create(

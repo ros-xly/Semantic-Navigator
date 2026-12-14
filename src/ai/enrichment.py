@@ -10,6 +10,7 @@ from ai.azure_dictionary_ai import (
 def enrich_columns(
     tables
 ):
+    """Add generated definitions and synonyms to every column in-place."""
 
     for table in tables:
 

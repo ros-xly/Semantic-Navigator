@@ -9,6 +9,7 @@ def build_ontology(
     tables,
     lineage=None
 ):
+    """Build process-to-table groups from the supplied model tables."""
 
     ontology = (
         discover_processes(

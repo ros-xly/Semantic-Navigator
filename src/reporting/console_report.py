@@ -1,4 +1,5 @@
 def print_model_summary(tables):
+    """Print each table with its columns, data types, and measure names."""
 
     print("\nSEMANTIC MODEL SUMMARY\n")
 

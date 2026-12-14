@@ -2,6 +2,7 @@ def find_unclassified(
     tables,
     ontology
 ):
+    """Return sorted unique table names that do not appear in ontology groups."""
 
     classified = set()
 

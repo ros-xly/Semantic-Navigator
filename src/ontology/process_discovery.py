@@ -8,6 +8,7 @@ from ai.azure_client import (
 def discover_processes(
     entities
 ):
+    """Ask Azure to identify business processes from entity names as plain text."""
 
     response = (
         client.chat.completions.create(
